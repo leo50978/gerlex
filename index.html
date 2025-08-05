@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GERLEY COMPANY - Produits Chimiques & Formations</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-effect { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.1); }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .product-card:hover { transform: translateY(-5px); transition: all 0.3s ease; }
+        .fade-in { opacity: 0; transform: translateY(20px); }
+        .slide-in-left { opacity: 0; transform: translateX(-50px); }
+        .slide-in-right { opacity: 0; transform: translateX(50px); }
+        .scale-in { opacity: 0; transform: scale(0.8); }
+        .hero-bg { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23667eea" width="1200" height="600"/><path fill="%23764ba2" d="M0,300 Q300,200 600,300 T1200,300 V600 H0 Z"/></svg>'); }
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="#accueil">
+                       <img src="image.jpg" width="60px" height="60px" alt="">
+                       </a>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#accueil" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Accueil</a>
+                    <a href="#produits" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Produits</a>
+                    <a href="#formations" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Formations</a>
+                    <a href="#recrutement" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 font-medium">Recrutement</a>
+                    <button id="loginBtn" class="hidden bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-user mr-2"></i>Connexion
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobileMenuBtn" class="text-gray-700 hover:text-blue-600">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#accueil" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Accueil</a>
+                <a href="#produits" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Produits</a>
+                <a href="#formations" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Formations</a>
+                <a href="#recrutement" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Recrutement</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-bg bg-cover bg-center h-screen flex items-center justify-center text-white">
+        <div class="text-center max-w-4xl mx-auto px-4">
+            <h1 class="hero-title text-5xl md:text-7xl font-bold mb-6 fade-in">GERLEY COMPANY</h1>
+            <p class="hero-subtitle text-xl md:text-2xl mb-8 fade-in">Spécialiste en produits chimiques et  formations professionnelles </p>
+            <div class="hero-buttons space-x-4 fade-in">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition floating">
+                    <a href="#produits">
+                    <i class="fas fa-shopping-cart mr-2"></i>Nos Produits
+                    </a>
+                </button>
+                <button class="bg-transparent border-2 border-white hover:bg-white hover:text-gray-800 text-white px-8 py-4 rounded-lg text-lg font-semibold transition">
+                    <a href="#formations">
+                    <i class="fas fa-graduation-cap mr-2"></i>Formations
+                    </a>
+                </button>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produits" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 slide-in-left">Nos Produits Chimiques</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto slide-in-right">Large gamme de produits chimiques de qualité professionnelle pour tous vos besoins industriels</p>
+            </div>
+
+            <!-- Product Filters -->
+            <div class="mb-12 scale-in">
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <button class="filter-btn active bg-blue-600 text-white px-6 py-3 rounded-full font-medium" data-category="all">
+                        Tous les produits
+                    </button>
+                    <button class="filter-btn bg-gray-200 text-gray-700 hover:bg-blue-600 hover:text-white px-6 py-3 rounded-full font-medium transition" data-category="cleaning">
+                        Nettoyage
+                    </button>
+                    <button class="filter-btn bg-gray-200 text-gray-700 hover:bg-blue-600 hover:text-white px-6 py-3 rounded-full font-medium transition" data-category="industrial">
+                        Industriel
+                    </button>
+                    <button class="filter-btn bg-gray-200 text-gray-700 hover:bg-blue-600 hover:text-white px-6 py-3 rounded-full font-medium transition" data-category="laboratory">
+                        Laboratoire
+                    </button>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="max-w-md mx-auto">
+                    <div class="relative">
+                        <input type="text" id="productSearch" placeholder="Rechercher un produit..." class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <i class="fas fa-search absolute left-4 top-4 text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Product Cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Formations Section -->
+    <section id="formations" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 slide-in-left">Formations Professionnelles</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto slide-in-right">Développez vos compétences avec nos formations spécialisées</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover fade-in">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                    
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Sécurité Chimique</h3>
+                        <p class="text-gray-600 mb-4">Formation complète sur la manipulation sécurisée des produits chimiques</p>
+                        <div class="flex items-center justify-between">
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">Accès Réservé</span>
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                                Accéder
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover fade-in">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-blue-600 flex items-center justify-center">
+                        
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Procédés Industriels</h3>
+                        <p class="text-gray-600 mb-4">Optimisation des processus industriels et contrôle qualité</p>
+                        <div class="flex items-center justify-between">
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">Accès Réservé</span>
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                                Accéder
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover fade-in">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+                        
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Analyse de Laboratoire</h3>
+                        <p class="text-gray-600 mb-4">Techniques d'analyse et méthodes de contrôle qualité</p>
+                        <div class="flex items-center justify-between">
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">Accès Réservé</span>
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                                Accéder
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recruitment Section -->
+  
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-flask text-2xl text-blue-400 mr-2"></i>
+                        <span class="text-xl font-bold">GERLEY COMPANY</span>
+                    </div>
+                    <p class="text-gray-400">Votre partenaire de confiance pour tous vos besoins en produits chimiques professionnels</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Navigation</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#accueil" class="text-gray-400 hover:text-white transition">Accueil</a></li>
+                        <li><a href="#produits" class="text-gray-400 hover:text-white transition">Produits</a></li>
+                        <li><a href="#formations" class="text-gray-400 hover:text-white transition">Formations</a></li>
+                        <li><a href="#recrutement" class="text-gray-400 hover:text-white transition">Recrutement</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact</h3>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>Port-au-Prince, Haïti</p>
+                        <p><i class="fas fa-phone mr-2"></i>+509 1234 5678</p>
+                        <p><i class="fas fa-envelope mr-2"></i>contact@gerley.com</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Suivez-nous</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-blue-600 p-3 rounded-full hover:bg-blue-700 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-blue-400 p-3 rounded-full hover:bg-blue-500 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-blue-700 p-3 rounded-full hover:bg-blue-800 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="bg-pink-600 p-3 rounded-full hover:bg-pink-700 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 GERLEY COMPANY. Tous droits réservés. | 
+                   <a href="#" class="hover:text-white transition">Mentions légales</a> | 
+                   <a href="#" class="hover:text-white transition">Politique de confidentialité</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Connexion</h2>
+                <button id="closeLoginModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Email</label>
+                    <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-medium mb-2">Mot de passe</label>
+                    <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                    Se connecter
+                </button>
+                <div class="text-center mt-4">
+                    <a href="#" class="text-blue-600 hover:text-blue-700">Mot de passe oublié ?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Job Application Modal -->
+    <div id="jobModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full p-6 max-h-screen overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="jobModalTitle" class="text-2xl font-bold">Candidature</h2>
+                <button id="closeJobModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Prénom</label>
+                        <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Nom</label>
+                        <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Email</label>
+                        <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Téléphone</label>
+                        <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">CV (PDF/Word)</label>
+                    <input type="file" accept=".pdf,.doc,.docx" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-medium mb-2">Lettre de motivation</label>
+                    <textarea rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Expliquez-nous pourquoi vous souhaitez rejoindre GERLEY COMPANY..."></textarea>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                    Envoyer ma candidature
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shopping Cart -->
+    <div id="cartSidebar" class="fixed right-0 top-0 h-full w-80 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex justify-between items-center">
+                <h3 class="text-xl font-bold">Panier</h3>
+                <button id="closeCart" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="cartItems" class="p-6 flex-1 overflow-y-auto">
+            <p class="text-gray-500 text-center">Votre panier est vide</p>
+        </div>
+        <div class="p-6 border-t">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-bold">Total:</span>
+                <span id="cartTotal" class="font-bold text-xl">0 HTG</span>
+            </div>
+            <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                Passer la commande
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Button -->
+    <button id="cartBtn" class="fixed bottom-6 right-6 bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition z-40">
+        <i class="fas fa-shopping-cart text-xl"></i>
+        <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center hidden">0</span>
+    </button>
+
+    <script>
+        // Sample products        // Sample products data
+        const products = [
+            {
+                id: 1,
+                name: "Détergent Industriel Pro",
+                category: "cleaning",
+                price: 2500,
+                description: "Détergent haute performance pour surfaces industrielles",
+                image: "image1.jpg"
+            },
+            {
+                id: 2,
+                name: "Solvant Technique",
+                category: "industrial",
+                price: 3200,
+                description: "Solvant puissant pour dégraissage industriel",
+                image: "image 2.jpg"
+            },
+            {
+                id: 3,
+                name: "Acide Chlorhydrique",
+                category: "industrial",
+                price: 1800,
+                description: "Solution concentrée pour traitement de surfaces",
+                image: "image 3.jpg"
+            },
+            {
+                id: 4,
+                name: "Nettoyant Laboratoire",
+                category: "laboratory",
+                price: 4200,
+                description: "Solution de nettoyage pour matériel de laboratoire",
+                image: "image 4.jpg"
+            },
+            {
+                id: 5,
+                name: "Désinfectant Multi-Surface",
+                category: "cleaning",
+                price: 2100,
+                description: "Désinfectant efficace contre bactéries et virus",
+                image: "image 5.jpg"
+            },
+            {
+                id: 6,
+                name: "Réactif pH",
+                category: "laboratory",
+                price: 3800,
+                description: "Kit de mesure et d'analyse du pH",
+                image: "image 6.jpg"
+            },
+            {
+                id: 7,
+                name: "Lubrifiant Industriel",
+                category: "industrial",
+                price: 2900,
+                description: "Lubrifiant haute température pour machines",
+                image: "image 7.jpg"
+            },
+            {
+                id: 8,
+                name: "Détergent Enzymatique",
+                category: "cleaning",
+                price: 2700,
+                description: "Nettoyant enzymatique pour surfaces délicates",
+                image: "image 8.jpg"
+            }
+        ];
+
+        // Shopping cart
+        let cart = [];
+
+        // DOM Elements
+        const productsGrid = document.getElementById('productsGrid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productSearch = document.getElementById('productSearch');
+        const cartBtn = document.getElementById('cartBtn');
+        const closeCart = document.getElementById('closeCart');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const cartItems = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotal = document.getElementById('cartTotal');
+        const loginBtn = document.getElementById('loginBtn');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const loginModal = document.getElementById('loginModal');
+        const applyBtns = document.querySelectorAll('.apply-btn');
+        const closeJobModal = document.getElementById('closeJobModal');
+        const jobModal = document.getElementById('jobModal');
+        const jobModalTitle = document.getElementById('jobModalTitle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render all products
+            renderProducts(products);
+            
+            // Setup animations
+            setupAnimations();
+            
+            // Setup event listeners
+            setupEventListeners();
+        });
+
+        // Render products to the grid
+        function renderProducts(productsToRender) {
+            productsGrid.innerHTML = '';
+            
+            if (productsToRender.length === 0) {
+                productsGrid.innerHTML = '<p class="text-gray-500 text-center col-span-full">Aucun produit trouvé</p>';
+                return;
+            }
+            
+          productsToRender.forEach(product => {
+    const productCard = document.createElement('div');
+    productCard.className = `
+        relative flex flex-col bg-white rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 
+        overflow-hidden transition-all duration-300 ease-in-out group
+    `;
+
+    productCard.innerHTML = `
+        <div class="relative bg-gray-50 h-56 flex items-center justify-center overflow-hidden">
+            <img src="${product.image}" alt="${product.name}" 
+                 class="object-contain max-h-44 transition-transform duration-500 ease-in-out group-hover:scale-105" />
+            <div class="absolute top-2 right-2 bg-blue-100 text-blue-600 text-xs font-semibold px-2 py-1 rounded-full shadow-sm">
+                Nouveauté
+            </div>
+        </div>
+        
+        <div class="p-6 flex flex-col flex-grow">
+            <h3 class="text-lg font-semibold text-gray-900 mb-1 truncate">${product.name}</h3>
+            <p class="text-sm text-gray-500 mb-4 line-clamp-2">${product.description}</p>
+            
+            <div class="mt-auto flex items-center justify-between">
+                <span class="text-xl font-bold text-blue-600">${product.price} HTG</span>
+                <button 
+                    class="add-to-cart inline-flex items-center gap-2 bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-400" 
+                    data-id="${product.id}">
+                    <i class="fas fa-cart-plus"></i>
+                    Ajouter
+                </button>
+            </div>
+        </div>
+    `;
+
+    productsGrid.appendChild(productCard);
+});
+
+            
+            // Animate product cards
+            anime({
+                targets: '.fade-in',
+                opacity: [0, 1],                                                                                    
+                translateY: [20, 0],
+                duration: 800,
+                delay: anime.stagger(100)
+            });
+            
+            // Add event listeners to "Add to cart" buttons
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+
+        // Filter products by category
+        function filterProducts(category) {
+            if (category === 'all') {
+                renderProducts(products);
+                return;
+            }
+            
+            const filteredProducts = products.filter(product => product.category === category);
+            renderProducts(filteredProducts);
+        }
+
+        // Search products
+        function searchProducts(query) {
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(query.toLowerCase()) || 
+                product.description.toLowerCase().includes(query.toLowerCase())
+            );
+            renderProducts(filteredProducts);
+        }
+
+        // Add product to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            // Check if product already in cart
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            
+            // Show cart sidebar if closed
+            if (cartSidebar.classList.contains('translate-x-full')) {
+                cartSidebar.classList.remove('translate-x-full');
+            }
+            
+            // Show success message
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-4 left-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg flex items-center';
+            notification.innerHTML = `
+                <i class="fas fa-check-circle mr-2"></i>
+                ${product.name} ajouté au panier
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        // Update cart UI
+function updateCart() {
+    // Update cart count
+    const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+    cartCount.textContent = totalItems;
+    
+    if (totalItems > 0) {
+        cartCount.classList.remove('hidden');
+    } else {
+        cartCount.classList.add('hidden');
+    }
+    
+    // Update cart items
+    if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="text-gray-500 text-center">Votre panier est vide</p>';
+        cartTotal.textContent = '0 HTG';
+        return;
+    }
+    
+    cartItems.innerHTML = '';
+    let total = 0;
+    
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        
+        const cartItem = document.createElement('div');
+        cartItem.className = 'flex items-center justify-between mb-4 pb-4 border-b';
+        cartItem.innerHTML = `
+            <div class="flex items-center">
+                <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                    <i class="${item.image} text-blue-600"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold">${item.name}</h4>
+                    <p class="text-gray-500 text-sm">${item.price} HTG × ${item.quantity}</p>
+                </div>
+            </div>
+            <div class="flex items-center">
+                <span class="font-bold mr-4">${itemTotal} HTG</span>
+                <button class="remove-from-cart text-red-500 hover:text-red-700" data-id="${item.id}">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `;
+        cartItems.appendChild(cartItem);
+    });
+    
+    // Add event listeners to remove buttons
+    document.querySelectorAll('.remove-from-cart').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const productId = parseInt(this.getAttribute('data-id'));
+            removeFromCart(productId);
+        });
+    });
+    
+    // Update total (corrected line)
+    cartTotal.textContent = `${total} HTG`;
+}
+
+
+        // Remove item from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Setup animations
+        function setupAnimations() {
+            // Animate hero elements
+            anime({
+                targets: '.hero-title',
+                opacity: [0, 1],
+                translateY: [50, 0],
+                duration: 1000,
+                easing: 'easeOutExpo'
+            });
+            
+            anime({
+                targets: '.hero-subtitle',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 800,
+                delay: 300,
+                easing: 'easeOutExpo'
+            });
+            
+            anime({
+                targets: '.hero-buttons',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 600,
+                delay: 600,
+                easing: 'easeOutExpo'
+            });
+            
+            // Animate section titles
+            anime({
+                targets: '.slide-in-left',
+                opacity: [0, 1],
+                translateX: [-50, 0],
+                duration: 800,
+                delay: anime.stagger(100),
+                easing: 'easeOutExpo'
+            });
+            
+            anime({
+                targets: '.slide-in-right',
+                opacity: [0, 1],
+                translateX: [50, 0],
+                duration: 800,
+                delay: anime.stagger(100),
+                easing: 'easeOutExpo'
+            });
+            
+            anime({
+                targets: '.scale-in',
+                opacity: [0, 1],
+                scale: [0.8, 1],
+                duration: 600,
+                easing: 'easeOutExpo'
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Filter buttons
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active state
+                    filterBtns.forEach(b => b.classList.remove('active', 'bg-blue-600', 'text-white'));
+                    filterBtns.forEach(b => b.classList.add('bg-gray-200', 'text-gray-700'));
+                    
+                    this.classList.remove('bg-gray-200', 'text-gray-700');
+                    this.classList.add('active', 'bg-blue-600', 'text-white');
+                    
+                    // Filter products
+                    const category = this.getAttribute('data-category');
+                    filterProducts(category);
+                });
+            });
+            
+          // Product search
+productSearch.addEventListener('input', function() {
+    searchProducts(this.value);
+});
+
+// Cart toggle
+cartBtn.addEventListener('click', function() {
+    cartSidebar.classList.toggle('translate-x-full');
+});
+
+closeCart.addEventListener('click', function() {
+    cartSidebar.classList.add('translate-x-full');
+});
+
+// Login modal
+loginBtn.addEventListener('click', function() {
+    loginModal.classList.remove('hidden');
+});
+
+closeLoginModal.addEventListener('click', function() {
+    loginModal.classList.add('hidden');
+});
+
+// Job application modal
+applyBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+        const jobTitle = this.getAttribute('data-job');
+        jobModalTitle.textContent = `Candidature - ${jobTitle}`;
+        jobModal.classList.remove('hidden');
+    });
+});
+
+            
+            closeJobModal.addEventListener('click', function() {
+                jobModal.classList.add('hidden');
+            });
+            
+            // Close modals when clicking outside
+            [loginModal, jobModal].forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.add('hidden');
+                    }
+                });
+            });
+            
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+        }
+
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeIn');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
